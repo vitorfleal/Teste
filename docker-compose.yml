@@ -1,0 +1,21 @@
+# SQL Server para desenvolvimento local (Linux/macOS/Windows com Docker Desktop).
+# A aplicação Web Forms (.NET Framework 4.8) continua rodando no Windows (Visual Studio / IIS Express).
+# Senha do usuário sa só para desenvolvimento. Se alterar MSSQL_SA_PASSWORD aqui, atualize também
+# a connection string no Web.config e os comandos sqlcmd no README.
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: teste-produtos-sql
+    hostname: teste-produtos-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "DevPass@word123"
+    ports:
+      - "1433:1433"
+    volumes:
+      - teste_sqlserver_data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  teste_sqlserver_data:
