@@ -2,3 +2,19 @@
 **/bin/
 **/obj/
 **/.vs/
+
+# NuGet (packages.config — restaurar com nuget restore / Build no VS)
+packages/
+*.nupkg
+
+# Arquivos locais / usuário
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Publicação / perfis locais
+**/PublishProfiles/*.pubxml.user
+**/App_Data/*.mdf
+**/App_Data/*.ldf
